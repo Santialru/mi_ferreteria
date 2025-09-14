@@ -1,0 +1,44 @@
+@model IEnumerable<Mi_ferreteria.Models.Usuario>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios</h2>
+    <a class="btn btn-primary" asp-action="Create">Nuevo Usuario</a>
+    
+</div>
+
+@if (TempData["Success"] is string s)
+{
+    <div class="alert alert-success">@s</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Activo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.IdUsuario</td>
+            <td>@u.Nombre</td>
+            <td>@u.Email</td>
+            <td>@(u.Activo == true ? "Sí" : "No")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@u.IdUsuario">Editar</a>
+                <form asp-action="Delete" asp-route-id="@u.IdUsuario" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar usuario?');">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+ </table>
