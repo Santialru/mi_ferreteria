@@ -4,6 +4,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 // Repositorios
 builder.Services.AddScoped<Mi_ferreteria.Repository.IUsuarioRepository, Mi_ferreteria.Repository.UsuarioRepository>();
+builder.Services.AddScoped<Mi_ferreteria.Repository.IRolRepository, Mi_ferreteria.Repository.RolRepository>();
+builder.Services.AddScoped<Mi_ferreteria.Repository.IUsuarioRolRepository, Mi_ferreteria.Repository.UsuarioRolRepository>();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

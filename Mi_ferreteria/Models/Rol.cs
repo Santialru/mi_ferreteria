@@ -8,6 +8,6 @@ public class Rol
     public string? Nombre { get; set; }
     public string? Descripcion { get; set; }
 
-    public List<UsuarioRol> UsuarioRoles { get; set; } = new();
+    // public List<UsuarioRol> UsuarioRoles { get; set; } = new();
 }
 

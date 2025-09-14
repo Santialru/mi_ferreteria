@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Mi_ferreteria.Models;
 using Mi_ferreteria.Repository;
 using Mi_ferreteria.ViewModels.UsuarioVMs;
+using Mi_ferreteria.ViewModels.RolVMs;
 
 namespace Mi_ferreteria.Controllers;
 
@@ -11,11 +12,13 @@ namespace Mi_ferreteria.Controllers;
 public class UsuarioController : ControllerBase
 {
     private readonly IUsuarioRepository _repo;
+    private readonly IUsuarioRolRepository _usuarioRolRepo;
     private readonly ILogger<UsuarioController> _logger;
 
-    public UsuarioController(IUsuarioRepository repo, ILogger<UsuarioController> logger)
+    public UsuarioController(IUsuarioRepository repo, IUsuarioRolRepository usuarioRolRepo, ILogger<UsuarioController> logger)
     {
         _repo = repo;
+        _usuarioRolRepo = usuarioRolRepo;
         _logger = logger;
     }
 
@@ -38,6 +41,78 @@ public class UsuarioController : ControllerBase
         }
     }
 
+    // GET: api/usuario/{id}/roles
+    [HttpGet("{id:long}/roles")]
+    public ActionResult<IEnumerable<RolVM>> GetRolesByUsuario(long id)
+    {
+        try
+        {
+            _logger.LogInformation("GET /api/usuario/{Id}/roles - inicio", id);
+            var roles = _usuarioRolRepo.ListarRolesDeUsuario(id).Select(RolVMMapper.ToVM).ToList();
+            return Ok(roles);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "GET /api/usuario/{Id}/roles - error", id);
+            return StatusCode(500, "Ocurrió un error al listar roles del usuario.");
+        }
+    }
+
+    // PUT: api/usuario/{id}/roles   (reemplaza todos los roles del usuario)
+    [HttpPut("{id:long}/roles")]
+    public IActionResult SetRoles(long id, [FromBody] UsuarioRolesSetVM vm)
+    {
+        try
+        {
+            if (vm is null) return BadRequest();
+            var roles = vm.RolIds ?? new List<long>();
+            _logger.LogInformation("PUT /api/usuario/{Id}/roles - asignando {Count} roles", id, roles.Count);
+            var ok = _usuarioRolRepo.ReemplazarRoles(id, roles);
+            if (!ok) return Problem("No se pudieron asignar los roles al usuario.");
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "PUT /api/usuario/{Id}/roles - error", id);
+            return StatusCode(500, "Ocurrió un error al asignar roles al usuario.");
+        }
+    }
+
+    // POST: api/usuario/{id}/roles/{rolId}
+    [HttpPost("{id:long}/roles/{rolId:long}")]
+    public IActionResult AddRol(long id, long rolId)
+    {
+        try
+        {
+            _logger.LogInformation("POST /api/usuario/{Id}/roles/{RolId}", id, rolId);
+            var ok = _usuarioRolRepo.AsignarRol(id, rolId);
+            if (!ok) return NoContent(); // ya existía
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "POST /api/usuario/{Id}/roles/{RolId} - error", id, rolId);
+            return StatusCode(500, "Ocurrió un error al asignar el rol al usuario.");
+        }
+    }
+
+    // DELETE: api/usuario/{id}/roles/{rolId}
+    [HttpDelete("{id:long}/roles/{rolId:long}")]
+    public IActionResult RemoveRol(long id, long rolId)
+    {
+        try
+        {
+            _logger.LogInformation("DELETE /api/usuario/{Id}/roles/{RolId}", id, rolId);
+            var ok = _usuarioRolRepo.RemoverRol(id, rolId);
+            if (!ok) return NotFound();
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "DELETE /api/usuario/{Id}/roles/{RolId} - error", id, rolId);
+            return StatusCode(500, "Ocurrió un error al quitar el rol del usuario.");
+        }
+    }
     // GET: api/usuario/5
     [HttpGet("ListarPorId/{id:long}")]
     public ActionResult<UsuarioVM> GetById(long id)

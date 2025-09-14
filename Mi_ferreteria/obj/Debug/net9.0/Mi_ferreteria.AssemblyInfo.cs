@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Mi_ferreteria")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c4b1f854e5a3a552309c27b229968d4c2afc069")]
 [assembly: System.Reflection.AssemblyProductAttribute("Mi_ferreteria")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Mi_ferreteria")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

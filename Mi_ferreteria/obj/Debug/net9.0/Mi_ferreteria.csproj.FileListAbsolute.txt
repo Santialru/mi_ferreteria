@@ -102,3 +102,4 @@ C:\Users\santi\OneDrive\Desktop\mi_ferreteria\Mi_ferreteria\bin\Debug\net9.0\Swa
 C:\Users\santi\OneDrive\Desktop\mi_ferreteria\Mi_ferreteria\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\santi\OneDrive\Desktop\mi_ferreteria\Mi_ferreteria\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\santi\OneDrive\Desktop\mi_ferreteria\Mi_ferreteria\obj\Debug\net9.0\Mi_ferreteria.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\santi\OneDrive\Desktop\mi_ferreteria\Mi_ferreteria\obj\Debug\net9.0\Mi_ferreteria.sourcelink.json
