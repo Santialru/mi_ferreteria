@@ -6,3 +6,20 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<div class="mt-4">
+    <h3>Accesos rápidos</h3>
+    <div class="row g-3">
+        <div class="col-sm-6 col-md-4">
+            <a class="btn btn-primary w-100" asp-controller="RolesMvc" asp-action="Create">Alta de Rol</a>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <a class="btn btn-secondary w-100" asp-controller="UsuariosMvc" asp-action="Create">Alta de Usuario (con rol)</a>
+        </div>
+        <div class="col-sm-6 col-md-4">
+            <a class="btn btn-outline-dark w-100" href="/swagger" target="_blank">Probar API (Swagger)</a>
+        </div>
+    </div>
+    <p class="text-muted mt-2">Usa estos enlaces para probar rápidamente la creación de roles y usuarios.</p>
+    
+</div>

@@ -1,0 +1,42 @@
+@model IEnumerable<Mi_ferreteria.Models.Rol>
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Roles</h2>
+    <a class="btn btn-primary" asp-action="Create">Nuevo Rol</a>
+</div>
+
+@if (TempData["Success"] is string s)
+{
+    <div class="alert alert-success">@s</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.IdRol</td>
+            <td>@r.Nombre</td>
+            <td>@r.Descripcion</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@r.IdRol">Editar</a>
+                <form asp-action="Delete" asp-route-id="@r.IdRol" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar rol?');">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+

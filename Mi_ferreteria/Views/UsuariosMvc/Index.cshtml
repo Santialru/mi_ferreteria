@@ -1,4 +1,4 @@
-@model IEnumerable<Mi_ferreteria.Models.Usuario>
+@model IEnumerable<Mi_ferreteria.ViewModels.UsuarioVMs.UsuarioListadoVM>
 @{
     ViewData["Title"] = "Usuarios";
 }
@@ -20,7 +20,8 @@
             <th>Id</th>
             <th>Nombre</th>
             <th>Email</th>
-            <th>Activo</th>
+            <th>Roles</th>
+            <th>Estado</th>
             <th></th>
         </tr>
     </thead>
@@ -31,7 +32,33 @@
             <td>@u.IdUsuario</td>
             <td>@u.Nombre</td>
             <td>@u.Email</td>
-            <td>@(u.Activo == true ? "Sí" : "No")</td>
+            <td>
+                @if (u.RoleNames != null && u.RoleNames.Any())
+                {
+                    foreach (var rn in u.RoleNames)
+                    {
+                        <span class="badge text-bg-secondary me-1">@rn</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Sin rol</span>
+                }
+            </td>
+            <td>
+                @if (u.Activo == true)
+                {
+                    <span class="badge text-bg-success">Activo</span>
+                }
+                else if (u.Activo == false)
+                {
+                    <span class="badge text-bg-secondary">Inactivo</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-light text-dark">Sin estado</span>
+                }
+            </td>
             <td class="text-end">
                 <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@u.IdUsuario">Editar</a>
                 <form asp-action="Delete" asp-route-id="@u.IdUsuario" method="post" class="d-inline">

@@ -23,7 +23,22 @@ public class UsuariosMvcController : Controller
     public IActionResult Index()
     {
         var usuarios = _usuarioRepo.ListarUsuarios();
-        return View(usuarios);
+        var listado = usuarios.Select(u =>
+        {
+            var roles = _usuarioRolRepo.ListarRolesDeUsuario(u.IdUsuario)
+                .Select(r => string.IsNullOrWhiteSpace(r.Nombre) ? $"Rol {r.IdRol}" : r.Nombre!)
+                .ToList();
+            return new UsuarioListadoVM
+            {
+                IdUsuario = u.IdUsuario,
+                Nombre = u.Nombre,
+                Email = u.Email,
+                Activo = u.Activo,
+                Roles = string.Join(", ", roles),
+                RoleNames = roles
+            };
+        }).ToList();
+        return View(listado);
     }
 
     [HttpGet]
@@ -71,23 +86,31 @@ public class UsuariosMvcController : Controller
     {
         var usuario = _usuarioRepo.ObtenerPorId(id);
         if (usuario is null) return NotFound();
-        var vm = new UsuarioUpdateVM
+        var rolesUsuario = _usuarioRolRepo.ListarRolesDeUsuario(id);
+        var vm = new UsuarioEditVM
         {
             Nombre = usuario.Nombre,
             Email = usuario.Email,
-            Activo = usuario.Activo
+            Activo = usuario.Activo,
+            RolIds = rolesUsuario.Select(r => r.IdRol).ToList()
         };
         ViewBag.IdUsuario = id;
+        ViewBag.AllRoles = _rolRepo.ListarRoles()
+            .Select(r => new SelectListItem { Value = r.IdRol.ToString(), Text = r.Nombre ?? $"Rol {r.IdRol}" })
+            .ToList();
         return View(vm);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(long id, UsuarioUpdateVM vm)
+    public IActionResult Edit(long id, UsuarioEditVM vm)
     {
         if (!ModelState.IsValid)
         {
             ViewBag.IdUsuario = id;
+            ViewBag.AllRoles = _rolRepo.ListarRoles()
+                .Select(r => new SelectListItem { Value = r.IdRol.ToString(), Text = r.Nombre ?? $"Rol {r.IdRol}" })
+                .ToList();
             return View(vm);
         }
         var usuario = new Usuario { IdUsuario = id, Nombre = vm.Nombre, Email = vm.Email, Activo = vm.Activo };
@@ -96,8 +119,14 @@ public class UsuariosMvcController : Controller
         {
             ModelState.AddModelError(string.Empty, "No se pudo actualizar el usuario.");
             ViewBag.IdUsuario = id;
+            ViewBag.AllRoles = _rolRepo.ListarRoles()
+                .Select(r => new SelectListItem { Value = r.IdRol.ToString(), Text = r.Nombre ?? $"Rol {r.IdRol}" })
+                .ToList();
             return View(vm);
         }
+        // Actualizar roles: reemplazar por los seleccionados
+        var seleccionados = vm.RolIds ?? new List<long>();
+        _usuarioRolRepo.ReemplazarRoles(id, seleccionados);
         TempData["Success"] = "Usuario actualizado";
         return RedirectToAction(nameof(Index));
     }
